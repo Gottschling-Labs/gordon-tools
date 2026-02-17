@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RetrievalBundle",
+  "type": "object",
+  "required": ["bundle_version", "generated_at", "sources"],
+  "properties": {
+    "bundle_version": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "url", "fetched_at", "title", "text"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "url": {"type": "string"},
+          "fetched_at": {"type": "string"},
+          "title": {"type": "string"},
+          "text": {"type": "string"},
+          "quotes": {"type": "array", "items": {"type": "string"}},
+          "links": {"type": "array", "items": {"type": "string"}},
+          "risk_flags": {"type": "array", "items": {"type": "string"}},
+          "content_sha256": {"type": "string"},
+          "truncated": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
